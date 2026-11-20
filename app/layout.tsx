@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
-import { EB_Garamond } from "next/font/google";
+import { EB_Garamond, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const garamond = EB_Garamond({
   subsets: ["latin"],
   variable: "--font-garamond",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   weight: ["400", "500"],
 });
 
@@ -33,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${garamond.variable} pinstripe font-sans text-foreground antialiased`}>
+      <body className={`${garamond.variable} ${inter.variable} ${mono.variable} bg-meadow font-sans text-ink antialiased`}>
         {children}
       </body>
     </html>

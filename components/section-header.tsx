@@ -1,18 +1,21 @@
 import Link from "next/link";
 
 type SectionHeaderProps = {
-  // Legacy props from the previous design; no longer rendered.
   label?: string;
+  // Legacy prop from an earlier design; no longer rendered.
   description?: string;
   title: string;
 };
 
-export function SectionHeader({ title }: SectionHeaderProps) {
+export function SectionHeader({ label, title }: SectionHeaderProps) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-4 border-b border-line pb-1">
-      <h2 className="font-display text-[34px] leading-none tracking-[-0.03em] text-foreground sm:text-[40px]">{title}</h2>
-      <Link href="/#home" className="mb-1 shrink-0 text-[11px] text-muted hover:text-foreground">
-        Back to top &#9650;
+    <div className="mb-6 flex items-end justify-between gap-4 border-b-[1.5px] border-dashed border-thread/40 pb-3">
+      <div>
+        {label && <p className="kicker mb-1">{label}</p>}
+        <h2 className="font-display text-[34px] leading-none tracking-[-0.02em] text-thread sm:text-[40px]">{title}</h2>
+      </div>
+      <Link href="/#home" className="mb-1 shrink-0 font-mono text-[11px] text-muted hover:text-thread">
+        back to top &uarr;
       </Link>
     </div>
   );

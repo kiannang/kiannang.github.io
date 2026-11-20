@@ -1,46 +1,65 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { publications } from "@/data/publications";
+import { site } from "@/data/site";
 import { Container } from "@/components/ui/container";
-import { Panel } from "@/components/ui/panel";
 import { SectionHeader } from "@/components/section-header";
 
-export function PublicationCard() {
-  const publication = publications[0];
+// Bold "K. Ng" in an author list.
+function Authors({ authors }: { authors: string }) {
+  const parts = authors.split("K. Ng");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && <strong className="font-semibold text-ink">K. Ng</strong>}
+        </span>
+      ))}
+    </>
+  );
+}
 
+export function PublicationCard() {
   return (
     <Container id="publications">
-      <SectionHeader title="Publications." />
+      <SectionHeader title="Publications" />
 
-      <Panel title="Featured Publication" aside={`${publication.venue} · ${publication.year}`}>
-        <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-3">
-            <h3 className="font-display text-[24px] leading-tight tracking-[-0.02em] text-foreground sm:text-[26px]">
-              {publication.title}
-            </h3>
-            <p className="text-[12px] italic text-muted">{publication.authors}</p>
-            <p className="text-[13px] leading-6">{publication.summary}</p>
-          </div>
-
-          <div className="space-y-3 self-start rounded-[8px] border border-line bg-panelStrong p-4 text-[12px]">
-            <div>
-              <p className="font-bold text-muted">Venue</p>
-              <p className="mt-1 leading-5">{publication.fullVenue}</p>
+      <ol className="space-y-6">
+        {publications.map((pub) => (
+          <li key={pub.title} className="grid gap-3 sm:grid-cols-[120px_1fr]">
+            <div className="flex flex-wrap items-start gap-1.5 sm:flex-col">
+              <span className="chip-monarch">{pub.venue}</span>
+              {pub.status && <span className="chip">{pub.status}</span>}
             </div>
             <div>
-              <p className="font-bold text-muted">Citation note</p>
-              <p className="mt-1 leading-5">Available via DOI and institutional repository.</p>
+              <h3 className="font-display text-[21px] leading-snug tracking-[-0.01em] text-ink">{pub.title}</h3>
+              <p className="mt-1.5 text-[13px] leading-5 text-muted">
+                <Authors authors={pub.authors} />
+              </p>
+              <p className="mt-1 text-[12px] italic text-muted">{pub.fullVenue}</p>
+              {pub.link && (
+                <Link
+                  href={pub.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link mt-2 inline-flex items-center gap-1 text-[13px]"
+                >
+                  Read the paper <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
             </div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Link href={publication.links.paper} target="_blank" rel="noreferrer" className="aqua-btn-primary">
-                View Paper
-              </Link>
-              <Link href={publication.links.doi} target="_blank" rel="noreferrer" className="aqua-btn">
-                DOI
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Panel>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mt-6 text-[12px] text-muted">
+        Full list in my{" "}
+        <Link href={site.cv} target="_blank" className="link">
+          CV
+        </Link>
+        .
+      </p>
     </Container>
   );
 }

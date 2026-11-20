@@ -1,27 +1,23 @@
 export const education = [
   {
     institution: "University of California, Merced",
-    location: "Merced, CA",
     credential: "Ph.D. Electrical Engineering and Computer Science",
     period: "Aug 2025 - Present",
-    details: [
-      "Advisor: Dr. Ross Greer",
-      "Research focus: Computer Vision, Robotic Perception, Human-Centered AI",
-    ],
+    details: ["Advisor: Dr. Ross Greer"],
   },
   {
     institution: "University of California, Merced",
-    location: "Merced, CA",
     credential: "B.S. Computer Science & Engineering",
     period: "Aug 2020 - May 2024",
-    details: ["GPA: 3.7"],
+    details: [],
   },
 ];
 
 export const awards = [
   {
     title: "1st Place - ESV International Student Competition",
-    organization: "Enhanced Safety of Vehicles (ESV) International Technical Conference",
+    organization: "Enhanced Safety of Vehicles International Technical Conference",
+    note: "ZONEWISE: a vision-language system for work-zone detection and safety-critical speed regulation.",
     year: "2026",
   },
   {

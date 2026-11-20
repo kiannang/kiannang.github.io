@@ -8,17 +8,20 @@ type PanelProps = {
   id?: string;
 };
 
-// A white box with an optional gradient title strip, like the 2001 apple.com sidebars.
+// An embroidered patch inside a section card.
 export function Panel({ title, aside, children, className, id }: PanelProps) {
   return (
-    <div id={id} className={cn("aqua-box scroll-mt-28 overflow-hidden", className)}>
+    <div id={id} className={cn("stitch-panel scroll-mt-24 p-5", className)}>
       {title && (
-        <div className="aqua-bar flex items-center justify-between gap-3 border-x-0 border-t-0 px-3 py-1 text-[12px]">
-          <span className="font-bold text-foreground">{title}</span>
-          {aside && <span className="shrink-0 text-muted">{aside}</span>}
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[12px]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-thread">
+            <span aria-hidden className="stitch-sprig" />
+            {title}
+          </span>
+          {aside && <span className="font-mono text-[11px] text-muted">{aside}</span>}
         </div>
       )}
-      <div className="p-4">{children}</div>
+      {children}
     </div>
   );
 }

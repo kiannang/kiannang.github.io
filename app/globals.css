@@ -2,15 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colours picked from a summer wildflower meadow. */
 :root {
-  --background: #f4c9d6;
-  --foreground: #1c0f0d;
-  --muted: rgba(28, 15, 13, 0.62);
-  --line: rgba(62, 39, 35, 0.3);
-  --panel: #ffffff;
-  --panel-strong: #fdf1f4;
-  --accent: #3e2723;
-  --accent-soft: #fbe3ea;
+  --meadow: #0f2010;
+  --paper: #fbf7ee;
+  --ink: #23301f;
+  --muted: rgba(35, 48, 31, 0.66);
+  --line: rgba(35, 48, 31, 0.14);
+  --lavender: #7457ad;
+  --lavender-soft: #ece5f8;
+  --monarch: #b85a14;
+  --monarch-soft: #fbe6d3;
+  --leaf: #4b7a35;
+
+  /* Cottage sampler: linen, gingham and embroidery floss. */
+  --linen: #fbf6ea;
+  --thread: #5468a6;
+  --gingham: rgba(124, 145, 199, 0.42);
+  --sage-thread: #9cb487;
+  --blush: #fbe3ea;
+  --blush-ink: #b4506f;
+  --stitch-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg transform='translate(0 0) scale(1 1)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M4.7 4.7L7.3 7.3M7.3 4.7L4.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 4.7L11.3 7.3M11.3 4.7L8.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M24.7 4.7L27.3 7.3M27.3 4.7L24.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M32.7 4.7L35.3 7.3M35.3 4.7L32.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 8.7L3.3 11.3M3.3 8.7L0.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 8.7L7.3 11.3M7.3 8.7L4.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 8.7L11.3 11.3M11.3 8.7L8.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 8.7L15.3 11.3M15.3 8.7L12.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 8.7L31.3 11.3M31.3 8.7L28.7 11.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 12.7L3.3 15.3M3.3 12.7L0.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 12.7L7.3 15.3M7.3 12.7L4.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 12.7L11.3 15.3M11.3 12.7L8.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 12.7L15.3 15.3M15.3 12.7L12.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M16.7 12.7L19.3 15.3M19.3 12.7L16.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 12.7L23.3 15.3M23.3 12.7L20.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M24.7 12.7L27.3 15.3M27.3 12.7L24.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 12.7L35.3 15.3M35.3 12.7L32.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 12.7L47.3 15.3M47.3 12.7L44.7 15.3' stroke='%23f1d27a'/%3E%3Cpath d='M4.7 16.7L7.3 19.3M7.3 16.7L4.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 16.7L11.3 19.3M11.3 16.7L8.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 16.7L31.3 19.3M31.3 16.7L28.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M36.7 16.7L39.3 19.3M39.3 16.7L36.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M40.7 16.7L43.3 19.3M43.3 16.7L40.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M44.7 16.7L47.3 19.3M47.3 16.7L44.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M48.7 16.7L51.3 19.3M51.3 16.7L48.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 20.7L11.3 23.3M11.3 20.7L8.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 20.7L35.3 23.3M35.3 20.7L32.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 20.7L47.3 23.3M47.3 20.7L44.7 23.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 24.7L11.3 27.3M11.3 24.7L8.7 27.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 28.7L7.3 31.3M7.3 28.7L4.7 31.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 28.7L11.3 31.3M11.3 28.7L8.7 31.3' stroke='%239cb487'/%3E%3Cpath d='M0.7 32.7L3.3 35.3M3.3 32.7L0.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M4.7 32.7L7.3 35.3M7.3 32.7L4.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 32.7L11.3 35.3M11.3 32.7L8.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 32.7L15.3 35.3M15.3 32.7L12.7 35.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 36.7L7.3 39.3M7.3 36.7L4.7 39.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 36.7L15.3 39.3M15.3 36.7L12.7 39.3' stroke='%239cb487'/%3E%3Cpath d='M12.7 40.7L15.3 43.3M15.3 40.7L12.7 43.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 40.7L23.3 43.3M23.3 40.7L20.7 43.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 44.7L11.3 47.3M11.3 44.7L8.7 47.3' stroke='%239cb487'/%3E%3Cpath d='M16.7 44.7L19.3 47.3M19.3 44.7L16.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M20.7 44.7L23.3 47.3M23.3 44.7L20.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M24.7 44.7L27.3 47.3M27.3 44.7L24.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 48.7L11.3 51.3M11.3 48.7L8.7 51.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 48.7L23.3 51.3M23.3 48.7L20.7 51.3' stroke='%23f1d27a'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg transform='translate(52 0) scale(-1 1)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M4.7 4.7L7.3 7.3M7.3 4.7L4.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 4.7L11.3 7.3M11.3 4.7L8.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M24.7 4.7L27.3 7.3M27.3 4.7L24.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M32.7 4.7L35.3 7.3M35.3 4.7L32.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 8.7L3.3 11.3M3.3 8.7L0.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 8.7L7.3 11.3M7.3 8.7L4.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 8.7L11.3 11.3M11.3 8.7L8.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 8.7L15.3 11.3M15.3 8.7L12.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 8.7L31.3 11.3M31.3 8.7L28.7 11.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 12.7L3.3 15.3M3.3 12.7L0.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 12.7L7.3 15.3M7.3 12.7L4.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 12.7L11.3 15.3M11.3 12.7L8.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 12.7L15.3 15.3M15.3 12.7L12.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M16.7 12.7L19.3 15.3M19.3 12.7L16.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 12.7L23.3 15.3M23.3 12.7L20.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M24.7 12.7L27.3 15.3M27.3 12.7L24.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 12.7L35.3 15.3M35.3 12.7L32.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 12.7L47.3 15.3M47.3 12.7L44.7 15.3' stroke='%23f1d27a'/%3E%3Cpath d='M4.7 16.7L7.3 19.3M7.3 16.7L4.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 16.7L11.3 19.3M11.3 16.7L8.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 16.7L31.3 19.3M31.3 16.7L28.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M36.7 16.7L39.3 19.3M39.3 16.7L36.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M40.7 16.7L43.3 19.3M43.3 16.7L40.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M44.7 16.7L47.3 19.3M47.3 16.7L44.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M48.7 16.7L51.3 19.3M51.3 16.7L48.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 20.7L11.3 23.3M11.3 20.7L8.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 20.7L35.3 23.3M35.3 20.7L32.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 20.7L47.3 23.3M47.3 20.7L44.7 23.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 24.7L11.3 27.3M11.3 24.7L8.7 27.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 28.7L7.3 31.3M7.3 28.7L4.7 31.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 28.7L11.3 31.3M11.3 28.7L8.7 31.3' stroke='%239cb487'/%3E%3Cpath d='M0.7 32.7L3.3 35.3M3.3 32.7L0.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M4.7 32.7L7.3 35.3M7.3 32.7L4.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 32.7L11.3 35.3M11.3 32.7L8.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 32.7L15.3 35.3M15.3 32.7L12.7 35.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 36.7L7.3 39.3M7.3 36.7L4.7 39.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 36.7L15.3 39.3M15.3 36.7L12.7 39.3' stroke='%239cb487'/%3E%3Cpath d='M12.7 40.7L15.3 43.3M15.3 40.7L12.7 43.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 40.7L23.3 43.3M23.3 40.7L20.7 43.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 44.7L11.3 47.3M11.3 44.7L8.7 47.3' stroke='%239cb487'/%3E%3Cpath d='M16.7 44.7L19.3 47.3M19.3 44.7L16.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M20.7 44.7L23.3 47.3M23.3 44.7L20.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M24.7 44.7L27.3 47.3M27.3 44.7L24.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 48.7L11.3 51.3M11.3 48.7L8.7 51.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 48.7L23.3 51.3M23.3 48.7L20.7 51.3' stroke='%23f1d27a'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg transform='translate(0 52) scale(1 -1)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M4.7 4.7L7.3 7.3M7.3 4.7L4.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 4.7L11.3 7.3M11.3 4.7L8.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M24.7 4.7L27.3 7.3M27.3 4.7L24.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M32.7 4.7L35.3 7.3M35.3 4.7L32.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 8.7L3.3 11.3M3.3 8.7L0.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 8.7L7.3 11.3M7.3 8.7L4.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 8.7L11.3 11.3M11.3 8.7L8.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 8.7L15.3 11.3M15.3 8.7L12.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 8.7L31.3 11.3M31.3 8.7L28.7 11.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 12.7L3.3 15.3M3.3 12.7L0.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 12.7L7.3 15.3M7.3 12.7L4.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 12.7L11.3 15.3M11.3 12.7L8.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 12.7L15.3 15.3M15.3 12.7L12.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M16.7 12.7L19.3 15.3M19.3 12.7L16.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 12.7L23.3 15.3M23.3 12.7L20.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M24.7 12.7L27.3 15.3M27.3 12.7L24.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 12.7L35.3 15.3M35.3 12.7L32.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 12.7L47.3 15.3M47.3 12.7L44.7 15.3' stroke='%23f1d27a'/%3E%3Cpath d='M4.7 16.7L7.3 19.3M7.3 16.7L4.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 16.7L11.3 19.3M11.3 16.7L8.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 16.7L31.3 19.3M31.3 16.7L28.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M36.7 16.7L39.3 19.3M39.3 16.7L36.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M40.7 16.7L43.3 19.3M43.3 16.7L40.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M44.7 16.7L47.3 19.3M47.3 16.7L44.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M48.7 16.7L51.3 19.3M51.3 16.7L48.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 20.7L11.3 23.3M11.3 20.7L8.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 20.7L35.3 23.3M35.3 20.7L32.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 20.7L47.3 23.3M47.3 20.7L44.7 23.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 24.7L11.3 27.3M11.3 24.7L8.7 27.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 28.7L7.3 31.3M7.3 28.7L4.7 31.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 28.7L11.3 31.3M11.3 28.7L8.7 31.3' stroke='%239cb487'/%3E%3Cpath d='M0.7 32.7L3.3 35.3M3.3 32.7L0.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M4.7 32.7L7.3 35.3M7.3 32.7L4.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 32.7L11.3 35.3M11.3 32.7L8.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 32.7L15.3 35.3M15.3 32.7L12.7 35.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 36.7L7.3 39.3M7.3 36.7L4.7 39.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 36.7L15.3 39.3M15.3 36.7L12.7 39.3' stroke='%239cb487'/%3E%3Cpath d='M12.7 40.7L15.3 43.3M15.3 40.7L12.7 43.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 40.7L23.3 43.3M23.3 40.7L20.7 43.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 44.7L11.3 47.3M11.3 44.7L8.7 47.3' stroke='%239cb487'/%3E%3Cpath d='M16.7 44.7L19.3 47.3M19.3 44.7L16.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M20.7 44.7L23.3 47.3M23.3 44.7L20.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M24.7 44.7L27.3 47.3M27.3 44.7L24.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 48.7L11.3 51.3M11.3 48.7L8.7 51.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 48.7L23.3 51.3M23.3 48.7L20.7 51.3' stroke='%23f1d27a'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cg transform='translate(52 52) scale(-1 -1)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M4.7 4.7L7.3 7.3M7.3 4.7L4.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 4.7L11.3 7.3M11.3 4.7L8.7 7.3' stroke='%23f2a7bd'/%3E%3Cpath d='M24.7 4.7L27.3 7.3M27.3 4.7L24.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M32.7 4.7L35.3 7.3M35.3 4.7L32.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 8.7L3.3 11.3M3.3 8.7L0.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 8.7L7.3 11.3M7.3 8.7L4.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 8.7L11.3 11.3M11.3 8.7L8.7 11.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 8.7L15.3 11.3M15.3 8.7L12.7 11.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 8.7L31.3 11.3M31.3 8.7L28.7 11.3' stroke='%23b9a6e0'/%3E%3Cpath d='M0.7 12.7L3.3 15.3M3.3 12.7L0.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M4.7 12.7L7.3 15.3M7.3 12.7L4.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M8.7 12.7L11.3 15.3M11.3 12.7L8.7 15.3' stroke='%23e47f9f'/%3E%3Cpath d='M12.7 12.7L15.3 15.3M15.3 12.7L12.7 15.3' stroke='%23f2a7bd'/%3E%3Cpath d='M16.7 12.7L19.3 15.3M19.3 12.7L16.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 12.7L23.3 15.3M23.3 12.7L20.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M24.7 12.7L27.3 15.3M27.3 12.7L24.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 12.7L35.3 15.3M35.3 12.7L32.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 12.7L47.3 15.3M47.3 12.7L44.7 15.3' stroke='%23f1d27a'/%3E%3Cpath d='M4.7 16.7L7.3 19.3M7.3 16.7L4.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M8.7 16.7L11.3 19.3M11.3 16.7L8.7 19.3' stroke='%23f2a7bd'/%3E%3Cpath d='M28.7 16.7L31.3 19.3M31.3 16.7L28.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M36.7 16.7L39.3 19.3M39.3 16.7L36.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M40.7 16.7L43.3 19.3M43.3 16.7L40.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M44.7 16.7L47.3 19.3M47.3 16.7L44.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M48.7 16.7L51.3 19.3M51.3 16.7L48.7 19.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 20.7L11.3 23.3M11.3 20.7L8.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M32.7 20.7L35.3 23.3M35.3 20.7L32.7 23.3' stroke='%239cb487'/%3E%3Cpath d='M44.7 20.7L47.3 23.3M47.3 20.7L44.7 23.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 24.7L11.3 27.3M11.3 24.7L8.7 27.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 28.7L7.3 31.3M7.3 28.7L4.7 31.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 28.7L11.3 31.3M11.3 28.7L8.7 31.3' stroke='%239cb487'/%3E%3Cpath d='M0.7 32.7L3.3 35.3M3.3 32.7L0.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M4.7 32.7L7.3 35.3M7.3 32.7L4.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 32.7L11.3 35.3M11.3 32.7L8.7 35.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 32.7L15.3 35.3M15.3 32.7L12.7 35.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 36.7L7.3 39.3M7.3 36.7L4.7 39.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 36.7L15.3 39.3M15.3 36.7L12.7 39.3' stroke='%239cb487'/%3E%3Cpath d='M12.7 40.7L15.3 43.3M15.3 40.7L12.7 43.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 40.7L23.3 43.3M23.3 40.7L20.7 43.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 44.7L11.3 47.3M11.3 44.7L8.7 47.3' stroke='%239cb487'/%3E%3Cpath d='M16.7 44.7L19.3 47.3M19.3 44.7L16.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M20.7 44.7L23.3 47.3M23.3 44.7L20.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M24.7 44.7L27.3 47.3M27.3 44.7L24.7 47.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 48.7L11.3 51.3M11.3 48.7L8.7 51.3' stroke='%239cb487'/%3E%3Cpath d='M20.7 48.7L23.3 51.3M23.3 48.7L20.7 51.3' stroke='%23f1d27a'/%3E%3C/g%3E%3C/svg%3E");
+  --stitch-sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='translate(0 0) scale(1 1)' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M4.7 0.7L7.3 3.3M7.3 0.7L4.7 3.3' stroke='%23b9a6e0'/%3E%3Cpath d='M12.7 0.7L15.3 3.3M15.3 0.7L12.7 3.3' stroke='%23f1d27a'/%3E%3Cpath d='M0.7 4.7L3.3 7.3M3.3 4.7L0.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M4.7 4.7L7.3 7.3M7.3 4.7L4.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 4.7L11.3 7.3M11.3 4.7L8.7 7.3' stroke='%23b9a6e0'/%3E%3Cpath d='M16.7 4.7L19.3 7.3M19.3 4.7L16.7 7.3' stroke='%23f1d27a'/%3E%3Cpath d='M4.7 8.7L7.3 11.3M7.3 8.7L4.7 11.3' stroke='%23b9a6e0'/%3E%3Cpath d='M8.7 8.7L11.3 11.3M11.3 8.7L8.7 11.3' stroke='%239cb487'/%3E%3Cpath d='M12.7 8.7L15.3 11.3M15.3 8.7L12.7 11.3' stroke='%23f1d27a'/%3E%3Cpath d='M16.7 8.7L19.3 11.3M19.3 8.7L16.7 11.3' stroke='%23f1d27a'/%3E%3Cpath d='M8.7 12.7L11.3 15.3M11.3 12.7L8.7 15.3' stroke='%239cb487'/%3E%3Cpath d='M4.7 16.7L7.3 19.3M7.3 16.7L4.7 19.3' stroke='%239cb487'/%3E%3Cpath d='M8.7 16.7L11.3 19.3M11.3 16.7L8.7 19.3' stroke='%239cb487'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 * {
@@ -23,95 +39,176 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--meadow);
+  color: var(--ink);
 }
 
 ::selection {
-  background: rgba(62, 39, 35, 0.18);
-  color: #1c0f0d;
+  background: var(--lavender-soft);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(62, 39, 35, 0.7);
+  outline: 2px solid var(--lavender);
   outline-offset: 2px;
 }
 
 @layer components {
-  /* Mac OS X 10.0 pinstripes, tinted pink */
-  .pinstripe {
-    background-color: var(--background);
-    background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.32) 0 2px, transparent 2px 4px);
+  /* A cross-stitch sampler laid on the grass: gingham frame, linen centre,
+     a running stitch just inside the frame, and flowers in each corner. */
+  .card {
+    --frame: 10px;
+    --motif: 34px;
+    --motif-inset: 8px;
+    position: relative;
+    border: var(--frame) solid transparent;
+    border-radius: 8px;
+    background:
+      var(--stitch-tl) left var(--motif-inset) top var(--motif-inset) / var(--motif) no-repeat padding-box padding-box,
+      var(--stitch-tr) right var(--motif-inset) top var(--motif-inset) / var(--motif) no-repeat padding-box padding-box,
+      var(--stitch-bl) left var(--motif-inset) bottom var(--motif-inset) / var(--motif) no-repeat padding-box padding-box,
+      var(--stitch-br) right var(--motif-inset) bottom var(--motif-inset) / var(--motif) no-repeat padding-box padding-box,
+      repeating-linear-gradient(0deg, rgba(120, 100, 60, 0.035) 0 1px, transparent 1px 3px) padding-box padding-box,
+      repeating-linear-gradient(90deg, rgba(120, 100, 60, 0.035) 0 1px, transparent 1px 3px) padding-box padding-box,
+      linear-gradient(var(--linen), var(--linen)) padding-box padding-box,
+      repeating-linear-gradient(0deg, var(--gingham) 0 8px, transparent 8px 16px) border-box border-box,
+      repeating-linear-gradient(90deg, var(--gingham) 0 8px, transparent 8px 16px) border-box border-box;
+    background-color: #f5f7fc;
+    box-shadow: 0 18px 50px rgba(5, 15, 5, 0.45);
   }
 
-  /* Brushed gradient strip, like the 2001 sub-nav and "Hot News" bar */
-  .aqua-bar {
-    background: linear-gradient(to bottom, #ffffff 0%, #f7e4ea 50%, #efd2db 51%, #f6e1e7 100%);
-    border: 1px solid var(--line);
-  }
-
-  .aqua-box {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(62, 39, 35, 0.12);
-  }
-
-  /* Strawberry gel button */
-  .aqua-btn {
-    @apply inline-flex items-center gap-1.5 rounded-full px-4 py-[3px] text-[13px] text-foreground;
-    background: linear-gradient(to bottom, #ffffff 0%, #fbe0e8 45%, #f2b5c7 50%, #f8d3de 100%);
-    border: 1px solid #b07f8c;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 1px 2px rgba(62, 39, 35, 0.25);
-  }
-
-  .aqua-btn:hover {
-    background: linear-gradient(to bottom, #ffffff 0%, #f9d4df 45%, #ed9fb6 50%, #f6c6d4 100%);
-  }
-
-  /* Brown gel: primary actions and the active tab */
-  .aqua-btn-primary {
-    @apply inline-flex items-center gap-1.5 rounded-full px-4 py-[3px] text-[13px] font-bold;
-    color: #fde7ee;
-    background: linear-gradient(to bottom, #9c7a6f 0%, #6d4c41 48%, #3e2723 52%, #5d4037 100%);
-    border: 1px solid #2a1a17;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 1px 2px rgba(62, 39, 35, 0.35);
-  }
-
-  .aqua-btn-primary:hover {
-    background: linear-gradient(to bottom, #a98a80 0%, #7b5a4e 48%, #4e342e 52%, #6d4c41 100%);
-  }
-
-  /* Glossy candy icon tile with a highlight across the top half */
-  .gel-tile {
-    @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden text-accent;
-    border-radius: 14px;
-    background: radial-gradient(ellipse at 50% 120%, #f9d9e2 0%, #f2a9bf 55%, #e98aa7 100%);
-    border: 1px solid #b07f8c;
-    box-shadow: 0 2px 4px rgba(62, 39, 35, 0.25);
-  }
-
-  .gel-tile::before {
+  .card::before {
     content: "";
     position: absolute;
-    left: 8%;
-    right: 8%;
-    top: 3%;
-    height: 48%;
-    border-radius: 12px 12px 40% 40%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15));
+    inset: 4px;
+    border: 1.5px dashed rgba(84, 104, 166, 0.55);
+    border-radius: 4px;
+    pointer-events: none;
   }
 
-  .gel-tile > * {
+  @media (min-width: 640px) {
+    .card {
+      --frame: 14px;
+      --motif: 52px;
+      --motif-inset: 12px;
+    }
+    .card::before {
+      inset: 6px;
+    }
+  }
+
+  /* An embroidered patch inside a sampler. */
+  .stitch-panel {
     position: relative;
+    border-radius: 10px;
+    background: #fffdf7;
+    border: 1.5px dashed rgba(156, 180, 135, 0.9);
+    box-shadow: 0 0 0 4px #fffdf7, 0 0 0 5px rgba(156, 180, 135, 0.25);
   }
 
-  .classic-link {
-    @apply text-accent underline underline-offset-2 hover:text-[#8d4a5c];
+  .stitch-sprig {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background: var(--stitch-sprig) center / contain no-repeat;
+  }
+
+  /* A cosy island-style speech bubble. */
+  .dialogue {
+    position: relative;
+    background: #fdf8e4;
+    border-radius: 64px 72px 60px 76px / 54px 50px 62px 56px;
+    box-shadow:
+      0 3px 0 #e9dfbd,
+      0 18px 50px rgba(5, 15, 5, 0.45);
+  }
+
+  .dialogue-name {
+    @apply absolute -top-4 left-[9%] -rotate-[4deg] rounded-full px-5 py-1.5 font-semibold text-[15px] text-[#5a3a14];
+    background: #f0a95a;
+    box-shadow: 0 2px 0 #c97f33;
+  }
+
+  .dialogue-caret {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    margin-left: -9px;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 11px solid #f2c230;
+    animation: caret-bob 1s ease-in-out infinite;
+  }
+
+  @keyframes caret-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  .typewriter > span {
+    opacity: 0;
+    animation: letter-in 0.01s linear forwards;
+  }
+
+  /* The hero hint changes once someone has finished the butterfly-to-galaxy journey. */
+  [data-hint="done"],
+  html[data-journey="complete"] [data-hint="start"] {
+    display: none;
+  }
+  html[data-journey="complete"] [data-hint="done"] {
+    display: inline;
+  }
+
+  /* The portfolio fades away while the game is out in space, and back when it returns to the meadow. */
+  [data-portfolio] {
+    transition: opacity 0.9s ease, visibility 0s linear 0s;
+  }
+  html[data-level="1"] [data-portfolio],
+  html[data-level="2"] [data-portfolio],
+  html[data-level="done"] [data-portfolio] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+  }
+
+  .fade-in {
+    animation: fade-in 1.2s ease-out both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes letter-in {
+    to { opacity: 1; }
+  }
+
+  .kicker {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-lavender;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-dashed border-thread/40 bg-[#fffdf7] px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-thread hover:text-thread;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-thread px-4 py-2 text-[13px] font-medium text-paper shadow-[inset_0_0_0_2px_#5468a6,inset_0_0_0_3.5px_rgba(255,255,255,0.45)] transition-colors hover:bg-[#46598f];
+  }
+
+  .chip {
+    @apply inline-flex rounded-full border border-dashed border-lavender/30 bg-lavenderSoft px-2.5 py-0.5 text-[12px] text-lavender;
+  }
+
+  .chip-monarch {
+    @apply inline-flex rounded-full border border-dashed border-blushInk/30 bg-blush px-2.5 py-0.5 text-[12px] text-blushInk;
+  }
+
+  .link {
+    @apply underline decoration-lavender/40 underline-offset-4 transition-colors hover:text-lavender hover:decoration-lavender;
   }
 
   .no-scrollbar {
@@ -126,5 +223,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .dialogue-caret,
+  .fade-in,
+  .typewriter > span {
+    animation: none;
+    opacity: 1;
   }
 }

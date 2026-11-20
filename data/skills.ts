@@ -4,19 +4,18 @@ export const skillGroups = [
     items: ["Python", "C++", "Java", "JavaScript"],
   },
   {
-    title: "ML / AI",
-    items: ["PyTorch", "TensorFlow", "OpenAI API", "Computer Vision", "Multimodal Learning"],
+    title: "Machine Learning",
+    items: ["PyTorch", "TensorFlow", "OpenAI APIs"],
   },
   {
     title: "Robotics / Systems",
-    items: ["ROS2", "LoRa", "Slurm", "Linux", "Embedded Systems"],
+    items: ["ROS2", "LoRa", "WebSockets", "Linux", "Slurm", "Git"],
   },
+];
+
+export const activities = [
   {
-    title: "Frameworks / Tools",
-    items: ["Flask", "Git", "WebSocket", "Slack API"],
-  },
-  {
-    title: "Research",
-    items: ["Human-Subject Studies", "Experiment Design", "Data Collection", "Technical Documentation"],
+    role: "Speaker / Outreach Volunteer",
+    organization: "Society of Women Engineers (SWE)",
   },
 ];
