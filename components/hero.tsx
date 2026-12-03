@@ -113,8 +113,7 @@ export function Hero() {
         scroll &darr;
         <span className="hidden [@media(hover:hover)]:inline">
           {" "}
-          &nbsp;&middot;&nbsp; <span data-hint="start">try catching a butterfly</span>
-          <span data-hint="done">you made a difference &#10022;</span>
+          &nbsp;&middot;&nbsp; try catching a butterfly
         </span>
       </p>
     </section>

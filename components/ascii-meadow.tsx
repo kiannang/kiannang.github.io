@@ -8,12 +8,12 @@ const FPS = 30;
 // How far, in cells, the meadow can pan as the mouse moves.
 const PAN_X = 10;
 const PAN_Y = 4;
-// The longest line of butterflies (or stars) that can trail the cursor.
+// The longest line of butterflies (or birds, or stars) that can trail the cursor.
 const MAX_TRAIL = 24;
 
-// Catch this many in a level to zoom out to the next: meadow -> Earth orbit -> Milky Way.
-const GOALS = [12, 15, 20];
-const LEVEL_NAMES = ["butterflies", "stars \u00b7 orbit", "stars \u00b7 milky way"];
+// Catch this many in a level to move on: meadow -> sky -> Earth orbit, then home to the meadow.
+const GOALS = [12, 12, 15];
+const LEVEL_NAMES = ["butterflies", "birds", "stars \u00b7 orbit"];
 const ZOOM_SECONDS = 2.8;
 const SPACE = "#03040a";
 const RAMP = " .:-=+*#%@";
@@ -70,9 +70,11 @@ const CAT_MASK = [
 const CAT_COLORS = { k: "#7d828b", w: "#f1eee6", e: "#aeb3bb", f: "#2a2c30", open: "#cfe06a" };
 const CAT_HEAD_COL = 11;
 
-type Butterfly = {
-  kind?: "butterfly" | "star";
+type Catchable = {
+  kind?: "butterfly" | "bird" | "star";
   vx?: number;
+  // Birds are drawn in profile: 1 flies right, -1 flies left.
+  facing?: number;
   vy?: number;
   x: number;
   y: number;
@@ -113,7 +115,7 @@ function pick<T>(items: T[]) {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-function spawnButterfly(width: number, height: number, onScreen: boolean): Butterfly {
+function spawnButterfly(width: number, height: number, onScreen: boolean): Catchable {
   const baseY = height * (0.12 + Math.random() * 0.72);
   return {
     x: onScreen ? Math.random() * width : -40 - Math.random() * width * 0.5,
@@ -164,6 +166,79 @@ function wingOpen(flap: number, gliding: boolean) {
   return gliding ? 0.85 : 0.15 + 0.85 * Math.abs(Math.cos(flap));
 }
 
+// Body, wing, tail and wing-stripe tones.
+const BIRD_COLORS = [
+  ["#d3d8df", "#737a86", "#25282e", "#f7f5ee"], // mockingbird
+  ["#c9d4ee", "#36467a", "#141a30", "#e9edf7"], // swallow
+  ["#f3c49b", "#5b8fd6", "#22385e", "#a9c8f2"], // bluebird
+  ["#e6d3b5", "#8a6a48", "#3b2a1a", "#f1e6d2"], // sparrow
+];
+
+function spawnBird(width: number, height: number, onScreen: boolean): Catchable {
+  const facing = Math.random() < 0.7 ? 1 : -1;
+  const baseY = height * (0.1 + Math.random() * 0.58);
+  const offScreenX = facing > 0 ? -70 - Math.random() * width * 0.4 : width + 70 + Math.random() * width * 0.4;
+  return {
+    kind: "bird",
+    facing,
+    vx: facing * (45 + Math.random() * 40),
+    x: onScreen ? Math.random() * width : offScreenX,
+    y: baseY,
+    baseY,
+    speed: 0,
+    size: 44 + Math.random() * 8,
+    phase: Math.random() * Math.PI * 2,
+    flap: Math.random() * Math.PI * 2,
+    seed: Math.random() * 100,
+    colors: pick(BIRD_COLORS),
+  };
+}
+
+// A bird in profile, facing right, in three wingbeats. Row 3 is the body in every frame.
+// Masks: w wing, p wing stripe, t tail, b body, e eye, k beak.
+const BIRD_FRAMES = {
+  up: {
+    art: ["   \\\\\\", "    \\\\\\\\", "     \\\\\\\\\\__", " ==--=====( o>", "         `--'"],
+    mask: ["   www", "    pppp", "     wwwwwbb", " ttttbbbbbb ek", "         bbbb"],
+  },
+  glide: {
+    art: ["", "    .______.", "   /_====_/ __", " ==--=====( o>", "         `--'"],
+    mask: ["", "    wwwwwwww", "   wwppppww bb", " ttttbbbbbb ek", "         bbbb"],
+  },
+  down: {
+    art: ["", "", "          __", " ==--=====( o>", "     ////`--'", "    ////", "   ///"],
+    mask: ["", "", "          bb", " ttttbbbbbb ek", "     wwwwbbbb", "    pppp", "   www"],
+  },
+};
+const BIRD_BODY_ROW = 3;
+// Every frame is centred on the body so the bird holds still as its wings beat.
+const BIRD_WIDTH = BIRD_FRAMES.up.art[BIRD_BODY_ROW].length;
+// Characters that point the other way when a bird flies left.
+const MIRROR: Record<string, string> = { "\\": "/", "/": "\\", "(": ")", ")": "(", "<": ">", ">": "<", "`": "'", "'": "`" };
+
+// Which wingbeat to draw: flapping birds cycle up, level and down; gliding birds hold their wings level.
+function birdFrame(flap: number, gliding: boolean) {
+  const lift = Math.sin(flap);
+  if (gliding || Math.abs(lift) < 0.35) return BIRD_FRAMES.glide;
+  return lift > 0 ? BIRD_FRAMES.up : BIRD_FRAMES.down;
+}
+
+// Cells around the bird's centre, mirrored when it flies left (`facing` -1).
+function birdCells(frame: { art: string[]; mask: string[] }, colors: string[], facing: number): Cell[] {
+  const [light, mid, deep, patch] = colors;
+  const tones: Record<string, string> = { w: mid, p: patch, t: deep, b: light, e: deep, k: deep };
+  const cells: Cell[] = [];
+  frame.art.forEach((line, j) => {
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === " ") continue;
+      const ch = facing > 0 ? line[i] : (MIRROR[line[i]] ?? line[i]);
+      const col = Math.round(i - BIRD_WIDTH / 2);
+      cells.push({ i: facing > 0 ? col : -col, j: j - BIRD_BODY_ROW, ch, color: tones[frame.mask[j][i]] });
+    }
+  });
+  return cells;
+}
+
 // Core and ray colours for catchable stars.
 const STAR_COLORS = [
   ["#fff6c9", "#f4d65e"],
@@ -172,7 +247,7 @@ const STAR_COLORS = [
   ["#efe6ff", "#b9a0ec"],
 ];
 
-function spawnStar(width: number, height: number): Butterfly {
+function spawnStar(width: number, height: number): Catchable {
   const a = Math.random() * Math.PI * 2;
   const v = 6 + Math.random() * 10;
   const y = Math.random() * height;
@@ -218,22 +293,6 @@ function starCells(size: number, glow: number, colors: string[]): Cell[] {
   return cells;
 }
 
-// Flying saucers and a jetpacking alien for the Milky Way. Masks: d dome, a alien, b body, l lights, g green skin.
-const ALIENS = [
-  {
-    art: ["      .---.", "   __/ ^ ^ \\__", " .'===========`.", " `-o--o--o--o-'"],
-    mask: ["      ddddd", "   bbdaaaaadbb", " bbbbbbbbbbbbbbb", " bblbblbblbblbb"],
-  },
-  {
-    art: [" .-\"\"-.", "( o  o )", " \\ -- /=", " /`--'\\"],
-    mask: [" gggggg", "gggaggagg", " ggggggbb", " gggggggg"],
-  },
-];
-const ALIEN_COLORS = { d: "#a8e6ff", a: "#7cf29c", b: "#c9ced9", g: "#8fe3a0", l: "#ffd166" };
-const LIGHTS = ["#ffd166", "#ff7ab6", "#7cf2e6"];
-
-type Alien = { x: number; y: number; vx: number; t: number; kind: number; say: boolean };
-
 // Lightness steps for each kind of surface, darkest first.
 const shades = (h: number, s: number, l0: number, l1: number, n = 6) =>
   Array.from({ length: n }, (_, k) => `hsl(${h}, ${s}%, ${l0 + ((l1 - l0) * k) / (n - 1)}%)`);
@@ -245,12 +304,15 @@ const EARTH = {
   cloud: shades(210, 25, 40, 96),
   moon: shades(40, 6, 22, 82),
 };
-const GALAXY = {
-  core: shades(42, 90, 50, 94),
-  blue: shades(222, 70, 30, 80),
-  lilac: shades(268, 60, 34, 82),
-  pink: shades(334, 70, 38, 84),
-};
+
+// A sunset over the woods past the meadow, with clouds lit lilac up high and peach from below.
+const SKY_STOPS = ["#2c3a6b", "#77679a", "#f2a571"];
+const CLOUD_HIGH = shades(255, 32, 68, 97);
+const CLOUD_LOW = shades(24, 72, 72, 97);
+const PINE_COLORS = ["#16271c", "#1d3324"];
+// How puffy the noise must be to draw a cloud. Higher is a clearer sky.
+const CLOUD_THRESHOLD = 0.53;
+
 const BG_STARS = ["#ffffff", "#cfdcff", "#fff1c9", "#ffd3e1"];
 const LIGHT_DIR = (() => {
   const v = [-0.55, -0.45, 0.7];
@@ -293,7 +355,11 @@ export function AsciiMeadow() {
     let overlayColor: string[] = [];
     let shadow = new Float32Array(0);
     let sky: CanvasGradient | null = null;
+    let sunset: CanvasGradient | null = null;
     let fieldStars = new Float32Array(0);
+    // Rows of pine at the bottom of the sky, per column, and the character on top of each.
+    let pineHeight = new Uint8Array(0);
+    let pineTop: string[] = [];
 
     // Grass palette: 3 green families x 20 lightness steps, drawn in batches by colour.
     const palette = [92, 108, 128].map((h, k) =>
@@ -308,12 +374,11 @@ export function AsciiMeadow() {
     const FLOWER_BUCKET = palette.length * 20;
     const POLLEN_BUCKET = FLOWER_BUCKET + FLOWERS.length;
 
-    let wild: Butterfly[] = [];
-    let stars: Butterfly[] = [];
-    let aliens: Alien[] = [];
-    let alienTimer = 3;
-    const trail: Butterfly[] = [];
-    // 0 meadow, 1 Earth orbit, 2 Milky Way.
+    let wild: Catchable[] = [];
+    let stars: Catchable[] = [];
+    let birds: Catchable[] = [];
+    const trail: Catchable[] = [];
+    // 0 meadow, 1 sky, 2 Earth orbit.
     let level = 0;
     let zoom: { from: number; to: number; t: number } | null = null;
     let finished = false;
@@ -350,6 +415,8 @@ export function AsciiMeadow() {
       sky = ctx!.createLinearGradient(0, 0, 0, height);
       sky.addColorStop(0, SKY);
       sky.addColorStop(1, SOIL);
+      sunset = ctx!.createLinearGradient(0, 0, 0, height);
+      SKY_STOPS.forEach((color, k) => sunset!.addColorStop(k / (SKY_STOPS.length - 1), color));
 
       fieldCols = cols + PAN_X * 2 + 2;
       const fieldRows = rows + PAN_Y * 2 + 2;
@@ -386,6 +453,20 @@ export function AsciiMeadow() {
 
       wild = Array.from({ length: Math.max(3, Math.round(width / 240)) }, () => spawnButterfly(width, height, true));
       stars = Array.from({ length: Math.max(5, Math.round(width / 170)) }, () => spawnStar(width, height));
+      birds = Array.from({ length: Math.max(3, Math.round(width / 260)) }, () => spawnBird(width, height, true));
+
+      // A ragged line of pines: each tree is a triangle, and a column takes the tallest tree over it.
+      pineHeight = new Uint8Array(cols);
+      pineTop = new Array(cols).fill("^");
+      for (let p = -6; p < cols + 6; p += 4 + Math.floor(hash(p, 31) * 6)) {
+        const treeRows = 4 + Math.floor(hash(p, 37) * 7);
+        for (let c = Math.max(0, p - treeRows); c < Math.min(cols, p + treeRows); c++) {
+          const h = 2 + treeRows - Math.abs(c - p);
+          if (h <= pineHeight[c]) continue;
+          pineHeight[c] = h;
+          pineTop[c] = c === p ? "^" : c < p ? "/" : "\\";
+        }
+      }
     }
 
     function readCovers() {
@@ -399,6 +480,17 @@ export function AsciiMeadow() {
 
     function covered(rects: DOMRect[], x: number, y: number) {
       return rects.some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
+    }
+
+    // Whether the cursor, already leading a trail with room to grow, is touching something at (x, y).
+    function withinReach(rects: DOMRect[], x: number, y: number, radius: number) {
+      return (
+        pointer.mouse &&
+        trail.length > 0 &&
+        trail.length < MAX_TRAIL &&
+        Math.hypot(x - pointer.x, y - pointer.y) < radius &&
+        !covered(rects, x, y)
+      );
     }
 
     function wind(x: number, y: number, t: number) {
@@ -478,14 +570,7 @@ export function AsciiMeadow() {
         // Touching a visible butterfly with the cursor adds it to the end of the trail.
         const bx = b.x + camera.x * cellW * 1.3;
         const by = b.y + camera.y * LINE_HEIGHT * 1.3;
-        if (
-          live &&
-          pointer.mouse &&
-          trail.length > 0 &&
-          trail.length < MAX_TRAIL &&
-          Math.hypot(bx - pointer.x, by - pointer.y) < b.size * 0.9 &&
-          !covered(rects, bx, by)
-        ) {
+        if (live && withinReach(rects, bx, by, b.size * 0.9)) {
           trail.push({ ...b, x: bx, y: by });
           Object.assign(b, spawnButterfly(width, height, false));
           caught();
@@ -524,9 +609,15 @@ export function AsciiMeadow() {
 
     function report() {
       // The hero hint reads this to say what to catch next.
-      // The portfolio hides itself while we are out in space (see globals.css).
+      // The portfolio hides itself while we are up in the sky or out in space (see globals.css).
       document.documentElement.dataset.level = finished ? "done" : String(level);
-      const zooming = zoom ? (zoom.to > zoom.from ? "zooming out\u2026" : "back home\u2026") : null;
+      const zooming = zoom
+        ? zoom.to === 0
+          ? "back home\u2026"
+          : zoom.to === 1
+            ? "up to the sky\u2026"
+            : "zooming out\u2026"
+        : null;
       setProgress(trail.length || zooming ? { level, n: trail.length, goal: GOALS[level], zooming } : null);
     }
 
@@ -534,11 +625,10 @@ export function AsciiMeadow() {
       report();
       if (zoom || trail.length < GOALS[level]) return;
       if (level < 2) {
-        // Zoom out to the next, bigger world. The trail drifts off and a new star lands on the cursor.
+        // On to the next, bigger world. The trail drifts off and something new lands on the cursor.
         zoom = { from: level, to: level + 1, t: 0 };
         level += 1;
         trail.length = 0;
-        aliens = [];
         report();
       } else if (!finished) {
         finished = true;
@@ -551,7 +641,6 @@ export function AsciiMeadow() {
     resetRef.current = () => {
       setFinale(false);
       if (level === 0 || zoom) return;
-      if (finished) document.documentElement.dataset.journey = "complete";
       zoom = { from: level, to: 0, t: 0 };
       level = 0;
       finished = false;
@@ -657,7 +746,7 @@ export function AsciiMeadow() {
       ctx!.globalAlpha = alpha;
     }
 
-    // ---------- Space ----------
+    // ---------- Earth orbit ----------
 
     // Earth, lit from the upper left, with drifting clouds and city lights on the night side.
     function earthCell(dx: number, dy: number, R: number, t: number) {
@@ -702,30 +791,6 @@ export function AsciiMeadow() {
       return { ch: RAMP[1 + Math.floor(l * (RAMP.length - 1))] ?? "@", color: EARTH.moon[Math.floor(l * EARTH.moon.length)] };
     }
 
-    // A tilted two-armed spiral, turning slowly.
-    function galaxyCell(dx: number, dy: number, G: number, t: number, c: number, r: number) {
-      const gx = dx;
-      const gy = dy / 0.42;
-      const rr = Math.hypot(gx, gy) / G;
-      if (rr > 1.3) return null;
-      const th = Math.atan2(gy, gx) + t * 0.025;
-      const arm = (0.5 + 0.5 * Math.cos(2 * th - Math.log(rr + 0.03) * 4.2)) ** 2.2;
-      const dust = valueNoise(gx * 0.025 + 11, gy * 0.025);
-      const core = Math.exp(-rr * rr * 38);
-      const dens = core * 1.3 + arm * Math.exp(-rr * 1.3) * (0.6 + 0.9 * dust) + Math.exp(-rr * 2.5) * 0.12 + (hash(c, r + 50) - 0.5) * 0.1;
-      if (dens < 0.1) return null;
-      const l = Math.min(0.999, dens);
-      const family = core > 0.25 ? GALAXY.core : dust > 0.62 ? GALAXY.pink : dust > 0.42 ? GALAXY.lilac : GALAXY.blue;
-      return { ch: RAMP[1 + Math.floor(l * (RAMP.length - 1))] ?? "@", color: family[Math.floor(l * family.length)] };
-    }
-
-    // Where we live: partway out along one arm.
-    function homePoint(cx: number, cy: number, G: number, t: number) {
-      const rr = 0.62;
-      const th = (Math.log(rr + 0.03) * 4.2) / 2 - t * 0.025;
-      return { x: cx + Math.cos(th) * rr * G, y: cy + Math.sin(th) * rr * G * 0.42 };
-    }
-
     function updateStars(rects: DOMRect[], t: number, dt: number, live: boolean) {
       for (const s of stars) {
         s.x += (s.vx ?? 0) * dt;
@@ -737,14 +802,7 @@ export function AsciiMeadow() {
 
         const sx = s.x + camera.x * cellW * 1.3;
         const sy = s.y + camera.y * LINE_HEIGHT * 1.3;
-        if (
-          live &&
-          pointer.mouse &&
-          trail.length > 0 &&
-          trail.length < MAX_TRAIL &&
-          Math.hypot(sx - pointer.x, sy - pointer.y) < s.size * 0.9 &&
-          !covered(rects, sx, sy)
-        ) {
+        if (live && withinReach(rects, sx, sy, s.size * 0.9)) {
           trail.push({ ...s, x: sx, y: sy });
           Object.assign(s, spawnStar(width, height));
           // New stars fade in from the edge rather than popping up under the cursor.
@@ -754,7 +812,7 @@ export function AsciiMeadow() {
       }
     }
 
-    function drawStarAt(context: CanvasRenderingContext2D, s: Butterfly, x: number, y: number, t: number, rects: DOMRect[]) {
+    function drawStarAt(context: CanvasRenderingContext2D, s: Catchable, x: number, y: number, t: number, rects: DOMRect[]) {
       const glow = 0.5 + 0.5 * Math.sin(t * 3 + s.seed);
       for (const cell of starCells(s.size, glow, s.colors)) {
         const px = x + cell.i * cellW;
@@ -765,93 +823,46 @@ export function AsciiMeadow() {
       }
     }
 
-    function updateAliens(dt: number) {
-      alienTimer -= dt;
-      if (alienTimer <= 0) {
-        alienTimer = 5 + Math.random() * 7;
-        const ltr = Math.random() < 0.5;
-        aliens.push({
-          x: ltr ? -160 : width + 160,
-          y: height * (0.1 + Math.random() * 0.8),
-          vx: (ltr ? 1 : -1) * (380 + Math.random() * 260),
-          t: 0,
-          kind: Math.random() < 0.65 ? 0 : 1,
-          say: Math.random() < 0.5,
-        });
-      }
-      for (const a of aliens) {
-        a.t += dt;
-        a.x += a.vx * dt;
-      }
-      aliens = aliens.filter((a) => a.x > -260 && a.x < width + 260);
-    }
+    // Characters are drawn in batches by colour, since switching fillStyle for every one is slow.
+    const colorBuckets = new Map<string, Bucket>();
 
-    function drawAliens(t: number, rects: DOMRect[]) {
-      for (const a of aliens) {
-        const { art, mask } = ALIENS[a.kind];
-        const y0 = a.y + Math.sin(a.t * 5) * 10;
-        const w = Math.max(...art.map((l) => l.length));
-        const flip = a.vx < 0 ? -1 : 1;
-        // Speed lines streaming out behind.
-        for (let k = 0; k < 10; k++) {
-          const px = a.x - flip * (w * 0.5 + 2 + k * 1.6) * cellW;
-          const py = y0 + ((k % 3) - 1) * LINE_HEIGHT * 0.7;
-          if (covered(rects, px, py)) continue;
-          ctx!.fillStyle = `rgba(168, 230, 255, ${0.5 - k * 0.045})`;
-          ctx!.fillText(k % 2 ? "~" : "-", px, py);
-        }
-        art.forEach((line, j) => {
-          for (let i = 0; i < line.length; i++) {
-            if (line[i] === " ") continue;
-            const kind = (mask[j][i] ?? "b") as keyof typeof ALIEN_COLORS;
-            const px = a.x + (i - w / 2) * cellW;
-            const py = y0 + (j - art.length / 2) * LINE_HEIGHT;
-            if (covered(rects, px, py)) continue;
-            ctx!.fillStyle =
-              kind === "l" ? LIGHTS[(Math.floor(t * 8) + i) % LIGHTS.length] : (ALIEN_COLORS[kind] ?? ALIEN_COLORS.b);
-            ctx!.fillText(line[i], px, py);
-          }
-        });
-        if (a.say) {
-          const px = a.x;
-          const py = y0 - (art.length / 2 + 1.2) * LINE_HEIGHT;
-          if (!covered(rects, px, py)) {
-            ctx!.fillStyle = "#7cf29c";
-            ctx!.fillText(a.kind === 0 ? "beep boop!" : "wheee!", px, py);
-          }
-        }
+    function clearBuckets() {
+      for (const b of colorBuckets.values()) {
+        b.xs.length = 0;
+        b.ys.length = 0;
+        b.chs.length = 0;
       }
     }
 
-    const spaceBuckets = new Map<string, Bucket>();
+    function put(color: string, x: number, y: number, ch: string) {
+      let b = colorBuckets.get(color);
+      if (!b) colorBuckets.set(color, (b = { color, xs: [], ys: [], chs: [] }));
+      b.xs.push(x);
+      b.ys.push(y);
+      b.chs.push(ch);
+    }
 
-    function drawSpace(kind: number, t: number, dt: number, rects: DOMRect[], live: boolean) {
+    function flushBuckets() {
+      for (const b of colorBuckets.values()) {
+        if (!b.xs.length) continue;
+        ctx!.fillStyle = b.color;
+        for (let k = 0; k < b.xs.length; k++) ctx!.fillText(b.chs[k], b.xs[k], b.ys[k]);
+      }
+    }
+
+    function drawEarth(t: number, dt: number, rects: DOMRect[], live: boolean) {
       const grad = ctx!.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.max(width, height) * 0.75);
-      grad.addColorStop(0, kind === 1 ? "#0b1230" : "#120c2a");
+      grad.addColorStop(0, "#0b1230");
       grad.addColorStop(1, SPACE);
       ctx!.fillStyle = grad;
       ctx!.fillRect(0, 0, width, height);
 
       updateStars(rects, t, dt, live);
-      if (kind === 2) updateAliens(dt);
-
-      for (const b of spaceBuckets.values()) {
-        b.xs.length = 0;
-        b.ys.length = 0;
-        b.chs.length = 0;
-      }
-      const put = (color: string, x: number, y: number, ch: string) => {
-        let b = spaceBuckets.get(color);
-        if (!b) spaceBuckets.set(color, (b = { color, xs: [], ys: [], chs: [] }));
-        b.xs.push(x);
-        b.ys.push(y);
-        b.chs.push(ch);
-      };
+      clearBuckets();
 
       const cx = width / 2 + camera.x * cellW * 1.2;
       const cy = height / 2 + camera.y * LINE_HEIGHT * 1.2;
       const R = Math.min(width, height) * 0.36;
-      const G = Math.max(width, height) * 0.46;
       const ma = t * 0.22;
       const mx = cx + Math.cos(ma) * R * 1.8;
       const my = cy + Math.sin(ma) * R * 0.42;
@@ -871,13 +882,8 @@ export function AsciiMeadow() {
           const x = (c + 0.5) * cellW;
           if (spans.length && spans.some(([l, rt]) => x > l && x < rt)) continue;
 
-          let hit: { ch: string; color: string } | null = null;
-          if (kind === 1) {
-            const moon = moonCell(x - mx, y - my, mR);
-            hit = moonFront && moon ? moon : (earthCell(x - cx, y - cy, R, t) ?? moon);
-          } else {
-            hit = galaxyCell(x - cx, y - cy, G, t, c, r);
-          }
+          const moon = moonCell(x - mx, y - my, mR);
+          const hit = moonFront && moon ? moon : (earthCell(x - cx, y - cy, R, t) ?? moon);
           if (hit) {
             put(hit.color, x, y, hit.ch);
             continue;
@@ -891,29 +897,106 @@ export function AsciiMeadow() {
         }
       }
 
-      for (const b of spaceBuckets.values()) {
-        if (!b.xs.length) continue;
-        ctx!.fillStyle = b.color;
-        for (let k = 0; k < b.xs.length; k++) ctx!.fillText(b.chs[k], b.xs[k], b.ys[k]);
-      }
+      flushBuckets();
+      for (const s of stars) drawStarAt(ctx!, s, s.x + camera.x * cellW * 1.3, s.y + camera.y * LINE_HEIGHT * 1.3, t, rects);
+    }
 
-      if (kind === 2) {
-        const home = homePoint(cx, cy, G, t);
-        if (!covered(rects, home.x, home.y)) {
-          ctx!.fillStyle = "#ff9ec4";
-          ctx!.fillText("o", home.x, home.y);
-          ctx!.fillText("you are here", home.x, home.y - LINE_HEIGHT * 1.6);
-          ctx!.fillText("v", home.x, home.y - LINE_HEIGHT * 0.8);
+    // ---------- Sky ----------
+
+    function updateBirds(t: number, dt: number, live: boolean) {
+      for (const b of birds) {
+        b.x += (b.vx ?? 0) * dt;
+        b.y = b.baseY + Math.sin(t * 0.9 + b.phase) * 16 + (valueNoise(t * 0.25 + b.seed, b.seed) - 0.5) * 36;
+        const flewOff = (b.facing ?? 1) > 0 ? b.x > width + 80 : b.x < -80;
+        if (flewOff) Object.assign(b, spawnBird(width, height, false));
+        b.flap += dt * 9;
+
+        const bx = b.x + camera.x * cellW * 1.3;
+        const by = b.y + camera.y * LINE_HEIGHT * 1.3;
+        if (live && withinReach([], bx, by, b.size * 0.9)) {
+          trail.push({ ...b, x: bx, y: by });
+          Object.assign(b, spawnBird(width, height, false));
+          caught();
         }
       }
+    }
 
-      for (const s of stars) drawStarAt(ctx!, s, s.x + camera.x * cellW * 1.3, s.y + camera.y * LINE_HEIGHT * 1.3, t, rects);
-      if (kind === 2) drawAliens(t, rects);
+    function drawBird(context: CanvasRenderingContext2D, b: Catchable, x: number, y: number, gliding: boolean) {
+      for (const cell of birdCells(birdFrame(b.flap, gliding), b.colors, b.facing ?? 1)) {
+        context.fillStyle = cell.color;
+        context.fillText(cell.ch, x + cell.i * cellW, y + cell.j * LINE_HEIGHT);
+      }
+    }
+
+    function drawSky(t: number, dt: number, live: boolean) {
+      ctx!.fillStyle = sunset ?? SKY_STOPS[0];
+      ctx!.fillRect(0, 0, width, height);
+      updateBirds(t, dt, live);
+      clearBuckets();
+
+      const sunX = width * 0.74 + camera.x * cellW * 0.3;
+      const sunY = height * 0.84 + camera.y * LINE_HEIGHT * 0.3;
+      const sunR = Math.min(width, height) * 0.1;
+      // Clouds drift slowly to the right and shift a little with the mouse.
+      const cloudShift = t * 1.5 - camera.x * 0.6;
+      const rowShift = Math.floor(camera.y * 0.4 + PAN_Y);
+      const colShift = Math.floor(camera.x * 0.4 + PAN_X);
+
+      for (let r = 0; r < rows; r++) {
+        const y = (r + 0.5) * LINE_HEIGHT;
+        const depth = r / rows;
+        const cloudShades = depth < 0.5 ? CLOUD_HIGH : CLOUD_LOW;
+        // Clouds fill most of the sky, thinning out toward the very top and the treeline.
+        const band = 1 - Math.min(1, Math.abs(depth - 0.42) * 1.6);
+
+        for (let c = 0; c < cols; c++) {
+          const x = (c + 0.5) * cellW;
+          const rowsFromBottom = rows - r;
+          if (rowsFromBottom <= pineHeight[c]) {
+            const ch = rowsFromBottom === pineHeight[c] ? pineTop[c] : hash(c, r) > 0.5 ? "#" : "%";
+            put(PINE_COLORS[(c + r) % 2], x, y, ch);
+            continue;
+          }
+
+          const cc = c - cloudShift;
+          const puff = valueNoise(cc * 0.035, r * 0.11) * 0.7 + valueNoise(cc * 0.1 + 30, r * 0.28) * 0.3;
+          const cloud = puff * (0.6 + 0.6 * band);
+          if (cloud > CLOUD_THRESHOLD) {
+            // Soft characters only, so even the thickest part of a cloud stays fluffy.
+            const l = Math.min(0.999, (cloud - CLOUD_THRESHOLD) / 0.22);
+            put(cloudShades[Math.floor(l * cloudShades.length)], x, y, RAMP[1 + Math.floor(l * 6)]);
+            continue;
+          }
+
+          const sun = Math.hypot(x - sunX, y - sunY) / sunR;
+          if (sun < 1) {
+            put(sun < 0.6 ? "#fff3cf" : "#ffd98a", x, y, sun < 0.6 ? "@" : "#");
+            continue;
+          }
+          if (sun < 1.7 && hash(c, r + 7) > 0.55) {
+            put("#ffc98a", x, y, ".");
+            continue;
+          }
+
+          // The first stars come out up high.
+          if (depth < 0.3) {
+            const ph = fieldStars[(r + rowShift) * fieldCols + c + colShift];
+            if (ph >= 0 && Math.sin(t * 1.7 + ph) > 0.2) put(BG_STARS[0], x, y, ".");
+          }
+        }
+      }
+      flushBuckets();
+
+      for (const b of birds) {
+        const gliding = Math.sin(t * 0.7 + b.seed) > 0.55;
+        drawBird(ctx!, b, b.x + camera.x * cellW * 1.3, b.y + camera.y * LINE_HEIGHT * 1.3, gliding);
+      }
     }
 
     function drawScene(kind: number, t: number, dt: number, rects: DOMRect[], live: boolean) {
       if (kind === 0) drawMeadow(t, dt, rects, live);
-      else drawSpace(kind, t, dt, rects, live);
+      else if (kind === 1) drawSky(t, dt, live);
+      else drawEarth(t, dt, rects, live);
     }
 
     // Scale the canvas about the centre of the screen.
@@ -926,29 +1009,43 @@ export function AsciiMeadow() {
     function drawBack(t: number, dt: number) {
       updateCamera(dt);
       if (!zoom) {
-        // Out in space the portfolio is hidden, so nothing covers the sky.
+        // Up in the sky and out in space the portfolio is hidden, so nothing covers the scene.
         drawScene(level, t, dt, level === 0 ? readCovers() : [], true);
         if (finished && (homeIn -= dt) <= 0) resetRef.current();
         return;
       }
 
-      // Zooming out, the old world shrinks into the middle of the new one as it pulls into view.
       zoom.t += dt;
       const p = Math.min(1, zoom.t / ZOOM_SECONDS);
       const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
-      const k = zoom.to > zoom.from ? 7 : 1 / 7;
       ctx!.fillStyle = SPACE;
       ctx!.fillRect(0, 0, width, height);
-      ctx!.save();
-      zoomAbout(1 + (1 / k - 1) * e);
-      ctx!.globalAlpha = 1 - e;
-      drawScene(zoom.from, t, dt, [], false);
-      ctx!.restore();
-      ctx!.save();
-      zoomAbout(k + (1 - k) * e);
-      ctx!.globalAlpha = e;
-      drawScene(zoom.to, t, dt, [], false);
-      ctx!.restore();
+
+      if (zoom.from + zoom.to === 1) {
+        // The sky sits right above the meadow, so the camera tilts between them: looking up, the meadow drops away below.
+        const down = zoom.to === 1 ? 1 : -1;
+        ctx!.save();
+        ctx!.translate(0, down * e * height);
+        drawScene(zoom.from, t, dt, [], false);
+        ctx!.restore();
+        ctx!.save();
+        ctx!.translate(0, -down * (1 - e) * height);
+        drawScene(zoom.to, t, dt, [], false);
+        ctx!.restore();
+      } else {
+        // Zooming out, the old world shrinks into the middle of the new one as it pulls into view.
+        const k = zoom.to > zoom.from ? 7 : 1 / 7;
+        ctx!.save();
+        zoomAbout(1 + (1 / k - 1) * e);
+        ctx!.globalAlpha = 1 - e;
+        drawScene(zoom.from, t, dt, [], false);
+        ctx!.restore();
+        ctx!.save();
+        zoomAbout(k + (1 - k) * e);
+        ctx!.globalAlpha = e;
+        drawScene(zoom.to, t, dt, [], false);
+        ctx!.restore();
+      }
       if (p >= 1) {
         zoom = null;
         report();
@@ -957,9 +1054,10 @@ export function AsciiMeadow() {
 
     function drawFront(t: number, dt: number) {
       fctx!.clearRect(0, 0, width, height);
-      // After zooming out, a star lands on the cursor to start the next collection.
+      // Arriving somewhere new, a bird (or a star) lands on the cursor to start the next collection.
       if (!trail.length && level > 0 && !zoom && pointer.mouse && pointer.x > -9999) {
-        trail.push({ ...spawnStar(width, height), x: pointer.x, y: pointer.y, size: 24 });
+        const first = level === 1 ? { ...spawnBird(width, height, true), size: 46 } : { ...spawnStar(width, height), size: 24 };
+        trail.push({ ...first, x: pointer.x, y: pointer.y });
         report();
       }
       if (!trail.length) return;
@@ -976,6 +1074,8 @@ export function AsciiMeadow() {
           b.x += dx * pull;
           b.y += dy * pull;
         }
+        // Birds turn to face the way the trail is heading.
+        if (b.kind === "bird" && Math.abs(dx) > 6) b.facing = Math.sign(dx);
         b.flap += dt * (13 + Math.sin(t + b.seed) * 3);
       });
 
@@ -987,6 +1087,10 @@ export function AsciiMeadow() {
         const bob = Math.sin(t * 2 + b.seed) * 3;
         if (b.kind === "star") {
           drawStarAt(fctx!, b, b.x, b.y + bob, t, []);
+          continue;
+        }
+        if (b.kind === "bird") {
+          drawBird(fctx!, b, b.x, b.y + bob, false);
           continue;
         }
         for (const cell of butterflyCells(b.size, wingOpen(b.flap, false), b.colors, cellW)) {
@@ -1043,7 +1147,6 @@ export function AsciiMeadow() {
 
     return () => {
       delete document.documentElement.dataset.level;
-      delete document.documentElement.dataset.journey;
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onMove);

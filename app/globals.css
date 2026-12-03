@@ -152,16 +152,7 @@ body {
     animation: letter-in 0.01s linear forwards;
   }
 
-  /* The hero hint changes once someone has finished the butterfly-to-galaxy journey. */
-  [data-hint="done"],
-  html[data-journey="complete"] [data-hint="start"] {
-    display: none;
-  }
-  html[data-journey="complete"] [data-hint="done"] {
-    display: inline;
-  }
-
-  /* The portfolio fades away while the game is out in space, and back when it returns to the meadow. */
+  /* The portfolio fades away while the game is up in the sky or out in space, and back when it returns to the meadow. */
   [data-portfolio] {
     transition: opacity 0.9s ease, visibility 0s linear 0s;
   }
